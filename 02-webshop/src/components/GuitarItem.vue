@@ -18,6 +18,8 @@ defineProps({
             <h2>{{ guitar.title }}</h2>
             <p>{{ guitar.description }}</p>
             <p class="price">{{ guitar.price }} £</p>
+            <p>{{ guitar.stock }} in stock</p>
+            <p>{{ guitar.rating }} stars</p>
         </div>
     </div>
 </template>
