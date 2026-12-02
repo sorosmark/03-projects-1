@@ -1,5 +1,7 @@
 <script setup>
 import GuitarImage from './GuitarImage.vue';
+import GuitarStock from './GuitarStock.vue';
+import GuitarRating from './GuitarRating.vue';
 defineProps({
     guitar: {
         type: Object,
@@ -17,12 +19,12 @@ defineProps({
         <div class="right-column">
             <h2>{{ guitar.title }}</h2>
             <p>{{ guitar.description }}</p>
-            <p class="price">{{ guitar.price }} £</p>
-            <p>{{ guitar.stock }} in stock</p>
-            <p>{{ guitar.rating }} stars</p>
+            <GuitarStock :stock="guitar.stock"/>
+            <GuitarRating :rating="guitar.rating"/>
         </div>
     </div>
 </template>
 
 
-<style scoped></style>
+<style scoped>
+</style>
