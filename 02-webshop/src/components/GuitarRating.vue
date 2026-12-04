@@ -10,6 +10,6 @@ const stars = '★';
 
 <template>
     <div>
-        <p>Rating: {{ stars.repeat(rating) }}</p>
+        <p>Rating: {{ stars.repeat(rating) }} ({{ rating }})</p>
     </div>
 </template>
