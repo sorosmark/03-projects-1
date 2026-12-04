@@ -1,7 +1,7 @@
 <script setup>
-import { ref } from "vue";
+import { ref, watch } from "vue";
 
-defineProps({
+const props = defineProps({
     guitar: {
         type: Object,
         required: true
@@ -9,6 +9,17 @@ defineProps({
 });
 
 const count = ref(0);
+
+watch(count, () => {
+    const minCount = 0;
+    const maxCount = props.guitar.stock;
+    if (count.value < minCount) {
+        count.value = minCount;
+    }
+    else if (count.value > maxCount) {
+        count.value = maxCount;
+    }
+});
 
 function handleDecreaseCountClick() {
     count.value--;
