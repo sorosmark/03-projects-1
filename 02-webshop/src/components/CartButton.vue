@@ -1,12 +1,29 @@
 <script setup>
+import { ref } from "vue";
+
+defineProps({
+    guitar: {
+        type: Object,
+        required: true
+    }
+});
+
+const count = ref(0);
+
+function handleDecreaseCountClick() {
+    count.value--;
+}
+function handleIncreaseCountClick() {
+    count.value++;
+}
 </script>
 
 <template>
     <div class="cart">
-        <button>-</button>
-        <input type="text" name="" id=""/>
-        <button>+</button>
-        <button class="add-to-cart">Add to Cart</button>
+        <button @click="handleDecreaseCountClick()">-</button>
+        <input v-model="count" type="text" name="" id=""/>
+        <button @click="handleIncreaseCountClick()">+</button>
+        <button @click="handleCartButtonClick()" class="add-to-cart">Add to Cart</button>
     </div>
 </template>
 
@@ -20,5 +37,6 @@
     input {
         width: 5ch;
         padding: 0.25rem 1rem;
+        text-align: center;
     }
 </style>

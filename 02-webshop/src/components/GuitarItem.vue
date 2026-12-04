@@ -22,7 +22,7 @@ defineProps({
             <p>{{ guitar.description }}</p>
             <GuitarStock :stock="guitar.stock"/>
             <GuitarRating :rating="guitar.rating"/>
-            <CartButton/>
+            <CartButton v-if="guitar.stock > 0" :guitar="guitar"/>
         </div>
     </div>
 </template>
